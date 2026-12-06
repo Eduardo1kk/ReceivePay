@@ -59,19 +59,14 @@ public class PagamentoService {
             throw new IllegalArgumentException("CPF inválido!");
         }
 
-        // 2. Busca ou cria o cliente localmente
+        // 2. Busca o cliente localmente (deve já existir)
         List<Cliente> clientesEncontrados = clienteRepository.findByCpf(cpfLimpo);
-        Cliente cliente;
 
         if (clientesEncontrados.isEmpty()) {
-            cliente = new Cliente();
-            cliente.setCpf(cpfLimpo);
-            cliente.setNome("Cliente Balcão PDV");
-            cliente.setEmail("pdv.balcao@receivepay.com");
-            cliente = clienteRepository.save(cliente);
-        } else {
-            cliente = clientesEncontrados.get(0);
+            throw new IllegalArgumentException("Cliente não encontrado para o CPF informado. Cadastre o cliente antes de continuar.");
         }
+
+        Cliente cliente = clientesEncontrados.get(0);
 
         // 3. Cria e salva o pagamento localmente como PENDENTE
         Pagamento pagamento = new Pagamento(cliente, tipo, valor);
