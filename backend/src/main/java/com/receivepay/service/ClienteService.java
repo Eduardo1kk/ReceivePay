@@ -21,20 +21,36 @@ public class ClienteService {
     public void adicionarCliente(Cliente c) {
         Objects.requireNonNull(c, "O cliente não pode ser null");
 
-        // 1. Valida se o CPF é válido matematicamente
-        //save
-        if (!isCpfValido(c.getCpf())) {
+        // 1. Valida se o nome contém apenas letras (com ou sem acento) e espaços
+        if (!isNomeValido(c.getNome())) {
+            throw new IllegalArgumentException("Nome inválido! Use apenas letras e espaços.");
+        }
+
+        // 2. Normaliza e valida se o CPF é válido matematicamente
+        String cpfLimpo = c.getCpf() == null ? "" : c.getCpf().replaceAll("\\D", "");
+        if (!isCpfValido(cpfLimpo)) {
             throw new IllegalArgumentException("CPF inválido! Por favor, insira um CPF real.");
         }
 
-        // 2. Valida se já existe cliente com este CPF no banco
-        List<Cliente> clientesEncontrados = clienteRepository.findByCpf(c.getCpf());
-
+        // 3. Valida se já existe cliente com este CPF no banco
+        List<Cliente> clientesEncontrados = clienteRepository.findByCpf(cpfLimpo);
         if (!clientesEncontrados.isEmpty()) {
             throw new IllegalArgumentException("Já existe um cliente cadastrado com este CPF!");
         }
 
+        c.setNome(c.getNome().trim());
+        c.setCpf(cpfLimpo);
+
         clienteRepository.save(c);
+    }
+
+    private boolean isNomeValido(String nome) {
+        if (nome == null) return false;
+        String nomeLimpo = nome.trim();
+        if (nomeLimpo.isEmpty()) return false;
+
+        // Aceita letras (incluindo acentuadas) separadas por espaços simples
+        return nomeLimpo.matches("^[\\p{L}]+(?:\\s+[\\p{L}]+)*$");
     }
 
     // Método auxiliar para validar o formato e os dígitos verificadores do CPF
