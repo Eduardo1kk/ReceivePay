@@ -1,10 +1,12 @@
 # ReceivePay
 
-Projeto que simula uma plataforma de pagamentos utilizando linguagem Java no Backend. Projeto acadêmico.
+Plataforma full-stack que simula um gateway de pagamentos e conta digital, desenvolvida com **Java 21 (Spring Boot)** no backend e **React + TypeScript** no frontend. O sistema realiza integração com a **API externa do Mercado Pago** em ambiente **Sandbox** para gerar e processar cobranças reais de teste.
 
-## O que se espera?
+## Funcionalidades e Objetivos
 
-Este projeto deverá conter software responsivo e simular os métodos de pagamentos em Pix e cartão, assim como um banco ou alguma instituição financeira. Será possível ver extrato bancário (simulação).
+- **Pagamentos via Pix e Cartão:** Criação, simulação e processamento de cobranças utilizando a API do Mercado Pago (Sandbox).
+- **Interface Responsiva:** Aplicação web adaptável para desktop e dispositivos móveis.
+- **Persistência de Dados:** Registro de clientes, cobranças e histórico de transações em banco de dados relacional (**MySQL**).
 
 ## Tecnologias em uso
 
@@ -15,6 +17,7 @@ Este projeto deverá conter software responsivo e simular os métodos de pagamen
 ### Backend
 - Java JDK 21
 - Spring Boot
+- Integração REST com API do Mercado Pago (Sandbox)
 
 ### Banco de Dados
 - MySQL
