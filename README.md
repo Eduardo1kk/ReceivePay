@@ -70,8 +70,8 @@ cd ReceivePay
 Você pode iniciar a aplicação de duas formas:
 
 - **Pelo IntelliJ IDEA:**
-  1. Localize a classe principal anotada com `@SpringBootApplication`.
-  2. Clique no botão **Run** (ícone de *Play* verde) ao lado da classe ou no topo da janela.
+1. Localize a classe principal anotada com `@SpringBootApplication`.
+2. Clique no botão **Run** (ícone de *Play* verde) ao lado da classe ou no topo da janela.
 
 - **Pelo Terminal (dentro da pasta do backend):**
   - **Windows:**
